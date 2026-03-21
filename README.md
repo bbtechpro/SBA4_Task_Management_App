@@ -13,5 +13,5 @@ addTaskBtn.addEventListener('click', addTask);.
 - I replaced the card-based layout with a proper HTML table. Added table headers: Task Name, Category, Deadline, Status, Actions. Used semantic table elements (<thead>, <tbody>) for better structure.
 - The renderTasks() function now creates table rows instead of div cards. Each task displays in its own table row with all required information.
 - Interactive status dropdowns in each row for real-time status updates. updateTaskStatus() function handles status changes dynamically. The table refreshes immediately when: new tasks are added, task status is updated via dropdown, and tasks are deleted.
-- The app now works like this: add tasks using the form - they appear instantly in the table, update status by selecting from the dropdown in each task's row, delete tasks using the delete button in the Actions column, and view organized data in a structured table format.
+- The app now works like this: add tasks using the form - they appear instantly in the table, update status by selecting from the dropdown in each task's row, delete tasks using the delete button in the actions column, and view organized data in a structured table format.
 
