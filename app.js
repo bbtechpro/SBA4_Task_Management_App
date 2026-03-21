@@ -10,6 +10,7 @@ const addTaskBtn = document.getElementById('addTaskBtn');
 const tasksList = document.getElementById('tasksList');
 const categoryFilter = document.getElementById('categoryFilter');
 const statusFilter = document.getElementById('statusFilter');
+const clearFiltersBtn = document.getElementById('clearFiltersBtn');
 
 let currentCategoryFilter = 'All';
 let currentStatusFilter = 'All';
@@ -25,6 +26,14 @@ categoryFilter.addEventListener('change', () => {
 
 statusFilter.addEventListener('change', () => {
     currentStatusFilter = statusFilter.value;
+    renderTasks();
+});
+
+clearFiltersBtn.addEventListener('click', () => {
+    currentCategoryFilter = 'All';
+    currentStatusFilter = 'All';
+    categoryFilter.value = 'All';
+    statusFilter.value = 'All';
     renderTasks();
 });
 
