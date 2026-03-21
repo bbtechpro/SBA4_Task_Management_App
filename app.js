@@ -58,31 +58,40 @@ function clearInputs() {
 
 // Function to render tasks on the page
 function renderTasks() {
-    // Clear the tasks list
+    const tasksList = document.getElementById('tasksList');
+    
+    // Clear the tasks list (tbody)
     tasksList.innerHTML = '';
 
     // Check if there are no tasks
     if (tasks.length === 0) {
-        tasksList.innerHTML = '<p class="no-tasks">No tasks yet. Add one to get started!</p>';
+        tasksList.innerHTML = '<tr><td colspan="5" class="no-tasks">No tasks yet. Add one to get started!</td></tr>';
         return;
     }
 
-    // Create HTML for each task
+    // Create table row for each task
     tasks.forEach(task => {
-        const taskElement = document.createElement('div');
-        taskElement.className = 'task-card';
-        taskElement.innerHTML = `
-            <div class="task-header">
-                <h3>${task.taskName}</h3>
-                <span class="task-status ${task.status.toLowerCase().replace(' ', '-')}">${task.status}</span>
-            </div>
-            <div class="task-details">
-                <p><strong>Category:</strong> ${task.category}</p>
-                <p><strong>Deadline:</strong> ${formatDate(task.deadline)}</p>
-            </div>
-            <button class="delete-btn" onclick="deleteTask(${task.id})">Delete</button>
+        const row = document.createElement('tr');
+        row.className = 'task-row';
+        
+        row.innerHTML = `
+            <td class="task-name">${task.taskName}</td>
+            <td class="task-category">${task.category}</td>
+            <td class="task-deadline">${formatDate(task.deadline)}</td>
+            <td class="task-status">
+                <select onchange="updateTaskStatus(${task.id}, this.value)" class="status-select">
+                    <option value="In Progress" ${task.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                    <option value="Completed" ${task.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                    <option value="Pending" ${task.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                    <option value="On Hold" ${task.status === 'On Hold' ? 'selected' : ''}>On Hold</option>
+                </select>
+            </td>
+            <td class="task-actions">
+                <button class="delete-btn" onclick="deleteTask(${task.id})">Delete</button>
+            </td>
         `;
-        tasksList.appendChild(taskElement);
+        
+        tasksList.appendChild(row);
     });
 }
 
@@ -91,6 +100,16 @@ function deleteTask(id) {
     tasks = tasks.filter(task => task.id !== id);
     renderTasks();
     console.log('Task deleted. Remaining tasks:', tasks);
+}
+
+// Function to update task status
+function updateTaskStatus(id, newStatus) {
+    const task = tasks.find(task => task.id === id);
+    if (task) {
+        task.status = newStatus;
+        console.log('Task status updated:', task);
+        console.log('All tasks:', tasks);
+    }
 }
 
 // Function to format date for better readability
