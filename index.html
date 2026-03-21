@@ -56,6 +56,27 @@
             <button id="addTaskBtn" class="add-btn">Add Task</button>
         </div>
 
+        <div class="task-filters">
+            <h2>Filter Tasks</h2>
+            <div class="filter-group">
+                <label for="categoryFilter">Category:</label>
+                <select id="categoryFilter">
+                    <option value="All">All</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="statusFilter">Status:</label>
+                <select id="statusFilter">
+                    <option value="All">All</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Pending">Pending</option>
+                    <option value="On Hold">On Hold</option>
+                    <option value="Overdue">Overdue</option>
+                </select>
+            </div>
+        </div>
+
         <div class="tasks-section">
             <h2>Tasks</h2>
             <table id="tasksTable" class="tasks-table">
