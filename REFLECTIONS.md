@@ -3,7 +3,7 @@ Challenges
 The Problem:
 When I modified the dropdown logic for overdue tasks, I accidentally created duplicate HTML code in the renderTasks() function. This caused a JavaScript syntax error that broke the entire function, preventing tasks from being added or displayed.
 The Fix:
-I removed the duplicate HTML code that was leftover from the previous version. The renderTasks() function now has clean, properly formatted HTML generation.
+I removed the duplicate HTML code that was leftover from the previous version.
 
 // This duplicate code was causing the syntax error:
 <option value="Completed" ${task.status === 'Completed' ? 'selected' : ''}>Completed</option>
@@ -25,3 +25,5 @@ app.js+12-3
 Updated checkOverdueTasks(): Uses parseLocalDate() for consistent deadline comparison
 
 Updated formatDate(): Uses parseLocalDate() for consistent date display
+
+Given more time, I would like to have implemented the local storage option to retrieve the task list without it being claered every time it runs.
