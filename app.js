@@ -92,13 +92,13 @@ function updateCategoryFilterOptions() {
 // Function to render tasks on the page
 function renderTasks() {
     const tasksList = document.getElementById('tasksList');
-    
+
     // Check for overdue tasks before rendering
     checkOverdueTasks();
 
     // Refresh category filter options
     updateCategoryFilterOptions();
-    
+
     // Clear the tasks list (tbody)
     tasksList.innerHTML = '';
 
@@ -121,15 +121,15 @@ function renderTasks() {
     filteredTasks.forEach(task => {
         const row = document.createElement('tr');
         row.className = 'task-row';
-        
+
         // Determine if status dropdown should be disabled (only for overdue tasks, but allow changing to Completed)
         const isOverdue = task.status === 'Overdue';
-        
+
         // Add overdue class to row for styling
         if (isOverdue) {
             row.classList.add('overdue-row');
         }
-        
+
         row.innerHTML = `
             <td class="task-name">${task.taskName}</td>
             <td class="task-category">${task.category}</td>
@@ -147,7 +147,7 @@ function renderTasks() {
                 <button class="delete-btn" onclick="deleteTask(${task.id})">Delete</button>
             </td>
         `;
-        
+
         tasksList.appendChild(row);
     });
 }
@@ -179,11 +179,11 @@ function updateTaskStatus(id, newStatus) {
 function checkOverdueTasks() {
     const today = new Date();
     today.setHours(0, 0, 0, 0); // Set to start of day for accurate comparison
-    
+
     tasks.forEach(task => {
         // Parse date string as local date to avoid timezone issues
         const deadline = parseLocalDate(task.deadline);
-        
+
         // Mark as overdue if deadline has passed and task is not completed
         if (deadline < today && task.status !== 'Completed' && task.status !== 'Overdue') {
             task.status = 'Overdue';
@@ -209,12 +209,12 @@ function parseLocalDate(dateString) {
 }
 
 // Initialize the app - check for overdue tasks on page load
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     checkOverdueTasks();
     renderTasks();
-    
+
     // Check for overdue tasks every 5 minutes (300,000 milliseconds)
-    setInterval(function() {
+    setInterval(function () {
         checkOverdueTasks();
         renderTasks();
     }, 300000);
